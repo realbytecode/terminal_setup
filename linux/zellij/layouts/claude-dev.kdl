@@ -1,0 +1,20 @@
+// Neovim (left 60%) + Claude Code (right 40%)
+layout {
+    default_tab_template {
+        pane size=1 borderless=true {
+            plugin location="zellij:compact-bar"
+        }
+        children
+    }
+    tab name="editor + claude" focus=true {
+        pane split_direction="vertical" {
+            pane name="nvim" size="60%" command="nvim" {
+                args "."
+            }
+            pane name="claude" size="40%" command="claude"
+        }
+    }
+    tab name="terminal" {
+        pane name="shell" command="zsh"
+    }
+}
